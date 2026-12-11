@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["label-editor.ts"],
+  "sourcesContent": ["const labels = new Map<string, string>([\n  ['demo', '\u56FE\u4E66\u9986\u7279\u5C55'],\n  ['history', '\u65E9\u671F\u5C55\u9648'],\n]);\n\nexport function publicTitle(key: string) {\n  const title = labels.get(key);\n  if (title) return title;\n  throw new Error('LIB001');\n}\n"],
+  "mappings": "AAAA,IAAMA,EAAS,IAAI,IAAoB,CACrC,CAAC,OAAQ,gCAAO,EAChB,CAAC,UAAW,0BAAM,CACpB,CAAC,EAEM,SAASC,EAAYC,EAAa,CACvC,IAAMC,EAAQH,EAAO,IAAIE,CAAG,EAC5B,GAAIC,EAAO,OAAOA,EAClB,MAAM,IAAI,MAAM,QAAQ,CAC1B",
+  "names": ["labels", "publicTitle", "key", "title"]
+}

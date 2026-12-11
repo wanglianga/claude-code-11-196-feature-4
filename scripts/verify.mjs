@@ -55,6 +55,12 @@ async function deskState(page) {
   return page.evaluate(() => window.__deskState());
 }
 
+async function openLabelsTab(page) {
+  // 应用默认落在“发布包检查”页签，展签审定验证需先切到该页签
+  await page.click('#tab-labels');
+  await page.waitForSelector('#preview');
+}
+
 async function publicAudit(page, containerSelector) {
   return page.evaluate((selector) => {
     const root = document.querySelector(selector);
@@ -121,6 +127,7 @@ try {
     await page.evaluate(() => localStorage.clear());
     const t0 = Date.now();
     await page.reload();
+    await openLabelsTab(page);
     await page.waitForFunction(() => {
       const el = document.querySelector('#preview');
       return el && el.textContent.includes('木活字一览') && el.querySelector('strong');
@@ -163,6 +170,7 @@ try {
 
     const t0 = Date.now();
     await page.goto(BASE_URL);
+    await openLabelsTab(page);
     await page.waitForFunction(() => {
       const el = document.querySelector('#preview');
       return el && el.textContent.includes('木活字一览');
@@ -240,6 +248,7 @@ try {
     // 重开（冷开）后核对原始来稿与已发布版本
     await page.reload();
     await page.waitForFunction(() => window.__deskState().published !== null);
+    await openLabelsTab(page);
     const reopened = await deskState(page);
     ok(reopened.published.key === 'L1:r1', '重开后已发布版本仍在');
     const staffAfterReload = await publicAudit(page, '#staff-view');
@@ -324,6 +333,7 @@ try {
     // 再冷开一次：收紧状态与发布页排除结果持久
     await page.reload();
     await page.waitForFunction(() => window.__deskState().restrictionsActive === true);
+    await openLabelsTab(page);
     const coldRecheck = await publicAudit(page, '#public');
     ok(!coldRecheck.text.includes('木活字一览'), '再次冷开后发布页仍排除受影响段落');
     ok((await deskState(page)).published.key === 'L1:r1', '再次冷开后发布快照仍为本次审定版本');

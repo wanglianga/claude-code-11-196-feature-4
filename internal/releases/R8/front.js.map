@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["public-label.ts"],
+  "sourcesContent": ["const labels = new Map<string, string>([\n  ['demo', '\u56FE\u4E66\u9986\u7279\u5C55'],\n  ['intro', '\u9986\u5458\u9009\u4E66'],\n]);\n\nexport function publicTitle(key: string) {\n  if (key === 'demo') return labels.get(key);\n  if (labels.has(key)) return labels.get(key);\n  throw new Error('LIB001');\n}\n"],
+  "mappings": "AAAA,IAAMA,EAAS,IAAI,IAAoB,CACrC,CAAC,OAAQ,gCAAO,EAChB,CAAC,QAAS,0BAAM,CAClB,CAAC,EAEM,SAASC,EAAYC,EAAa,CAEvC,GADIA,IAAQ,QACRF,EAAO,IAAIE,CAAG,EAAG,OAAOF,EAAO,IAAIE,CAAG,EAC1C,MAAM,IAAI,MAAM,QAAQ,CAC1B",
+  "names": ["labels", "publicTitle", "key"]
+}

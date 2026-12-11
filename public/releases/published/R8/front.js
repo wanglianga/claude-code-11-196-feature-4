@@ -1,0 +1,1 @@
+var t=new Map([["demo","\u56FE\u4E66\u9986\u7279\u5C55"],["intro","\u9986\u5458\u9009\u4E66"]]);function n(r){if(r==="demo"||t.has(r))return t.get(r);throw new Error("LIB001")}export{n as publicTitle};

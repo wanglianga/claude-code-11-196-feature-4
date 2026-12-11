@@ -17,8 +17,10 @@ import {
   type DeskState,
   type PublishedRecord,
 } from './core/storage';
+import ReleaseDesk from './release/ReleaseDesk';
 
 type Phase = keyof Counters;
+type WorkbenchTab = 'labels' | 'release';
 
 interface SessionMetrics {
   initialMs: number | null;
@@ -59,6 +61,7 @@ export default function App() {
   const [state, setState] = useState<DeskState>(loadState);
   const [labelId, setLabelId] = useState(LABELS[0].id);
   const [revisionId, setRevisionId] = useState(LABELS[0].revisions[0].id);
+  const [tab, setTab] = useState<WorkbenchTab>('release');
 
   const sourcePreRef = useRef<HTMLPreElement>(null);
   const staffRef = useRef<HTMLDivElement>(null);
@@ -294,6 +297,33 @@ export default function App() {
     <main className="desk">
       <header>
         <h1>图书馆展签安全发布台</h1>
+        <nav className="tab-nav" aria-label="工作台">
+          <button
+            id="tab-release"
+            type="button"
+            className={tab === 'release' ? 'on' : ''}
+            onClick={() => setTab('release')}
+          >
+            发布包检查与诊断交接
+          </button>
+          <button
+            id="tab-labels"
+            type="button"
+            className={tab === 'labels' ? 'on' : ''}
+            onClick={() => setTab('labels')}
+          >
+            展签审定
+          </button>
+        </nav>
+      </header>
+
+      {/* 两个页签都保持挂载：仅用 hidden 切换，避免子树重挂后 refs 已就位但
+          useLayoutEffect 依赖未变、不再重跑导致视图空白 */}
+      <div hidden={tab !== 'release'}>
+        <ReleaseDesk />
+      </div>
+      <div hidden={tab !== 'labels'}>
+      <header>
         <div className="toolbar">
           <label>
             展签
@@ -374,6 +404,7 @@ export default function App() {
           <li>累计过筛字节：<b>{state.processedBytes}</b></li>
         </ul>
       </section>
+      </div>
     </main>
   );
 }

@@ -197,3 +197,131 @@ details summary {
   color: #556055;
   margin-top: 6px;
 }
+
+/* ===== 发布包检查与诊断交接 ===== */
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rel-toolbar {
+  margin-bottom: 8px;
+}
+
+button.warn {
+  border-color: var(--staff-line);
+}
+
+button.internal {
+  border-color: #7a63a8;
+}
+
+button.internal.on,
+button.internal:enabled:hover {
+  background: #f1ecf8;
+}
+
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 6px 0 10px;
+}
+
+.rel-table th,
+.rel-table td {
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  text-align: left;
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+
+.rel-table thead th {
+  background: #eef1ea;
+}
+
+.rel-table tr[data-status='verified'] .rel-status {
+  color: var(--accent);
+}
+
+.rel-table tr[data-status='identity-mismatch'] .rel-status,
+.rel-table tr[data-status='missing'] .rel-status {
+  color: #b03a2e;
+  font-weight: 700;
+}
+
+.verdict-badge {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0 8px;
+  margin-left: 6px;
+}
+
+.verdict-badge.ok {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.verdict-badge.bad {
+  color: #b03a2e;
+  border: 1px solid #b03a2e;
+}
+
+.timing-badge {
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 0 8px;
+  margin-left: 6px;
+}
+
+.timing-badge.ok {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.timing-badge.bad {
+  color: #b03a2e;
+  border: 1px solid #b03a2e;
+}
+
+.rel-entry {
+  margin: 8px 0;
+}
+
+.rel-entry h3 {
+  font-size: 14px;
+  margin: 8px 0 4px;
+}
+
+.rel-metrics ul,
+.handover-list {
+  margin: 4px 0;
+  padding-left: 1.2rem;
+  font-size: 13px;
+}
+
+.rel-metrics li,
+.handover-list li {
+  margin: 2px 0;
+}
+
+.mutation-note,
+.block-note {
+  color: #8a4b2f;
+  background: var(--staff-bg);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.internal-panel {
+  outline: 2px solid #7a63a8;
+}
+
+.handover-excerpt {
+  max-height: none;
+  font-size: 12px;
+}
